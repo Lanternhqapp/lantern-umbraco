@@ -1,0 +1,28 @@
+## .NET / C#
+bin/
+obj/
+*.user
+.vs/
+*.suo
+*.userprefs
+.idea/
+
+## NuGet
+*.nupkg
+*.snupkg
+nuget.config.local
+
+## Build output
+dist/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Editor
+*.swp
+*~
+
+## Claude / AI
+.claude/
+*.jsonl

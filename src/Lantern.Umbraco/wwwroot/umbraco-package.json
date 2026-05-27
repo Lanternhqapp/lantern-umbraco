@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json.schemastore.org/umbraco-package-manifest.json",
+  "name": "Lantern",
+  "version": "1.0.0",
+  "allowTelemetry": false,
+  "screenshots": [
+    {
+      "name": "Lantern Settings Dashboard",
+      "src": "https://raw.githubusercontent.com/lanternhqapp/lantern-umbraco/main/src/Lantern.Umbraco/wwwroot/lantern-umbraco.png"
+    }
+  ],
+  "extensions": [
+    {
+      "type": "dashboard",
+      "alias": "Lantern.Settings.Dashboard",
+      "name": "Lantern Settings",
+      "element": "/App_Plugins/Lantern/lantern-settings.element.js",
+      "elementName": "lantern-settings-dashboard",
+      "weight": 300,
+      "meta": {
+        "label": "Lantern",
+        "pathname": "lantern"
+      },
+      "conditions": [
+        {
+          "alias": "Umb.Condition.SectionAlias",
+          "match": "Umb.Section.Settings"
+        }
+      ]
+    },
+    {
+      "type": "headerApp",
+      "alias": "Lantern.Header.App",
+      "name": "Lantern",
+      "element": "/App_Plugins/Lantern/lantern-header-badge.element.js",
+      "elementName": "lantern-header-badge",
+      "meta": {
+        "label": "Lantern",
+        "icon": "icon-lantern"
+      }
+    }
+  ]
+}

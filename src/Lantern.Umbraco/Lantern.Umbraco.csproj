@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <!-- NuGet / Umbraco Marketplace metadata -->
+    <PackageId>Lantern.Umbraco</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Lantern HQ</Authors>
+    <Company>Lantern HQ</Company>
+    <Product>Lantern for Umbraco</Product>
+    <Description>Add the Lantern bug-tracking widget to every page of your Umbraco site in seconds. Configure your embed key from the backoffice — no template changes needed.</Description>
+    <PackageTags>umbraco;umbraco-package;lantern;bug-tracking;bug-reports;widget;feedback;monitoring;client-feedback</PackageTags>
+    <PackageProjectUrl>https://lanternhq.app</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/lanternhqapp/lantern-umbraco</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- PackageIcon: add a 128×128 icon.png to the repo root to enable -->
+    <PackageIcon Condition="Exists('..\..\icon.png')">icon.png</PackageIcon>
+    <Copyright>Copyright © Lantern HQ</Copyright>
+
+    <!-- Umbraco Marketplace scanner fields -->
+    <UmbracoMinimumVersion>17.0.0</UmbracoMinimumVersion>
+
+    <!-- Static web assets are served at /App_Plugins/Lantern/ in the host app -->
+    <StaticWebAssetBasePath>App_Plugins\Lantern</StaticWebAssetBasePath>
+
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <EnableDefaultRazorGenerateItems>false</EnableDefaultRazorGenerateItems>
+  </PropertyGroup>
+
+  <!-- Include README and icon in the NuGet package -->
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="" />
+    <None Include="..\..\icon.png" Pack="true" PackagePath="icon.png" Condition="Exists('..\..\icon.png')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Umbraco 17 targets .NET 10 -->
+    <PackageReference Include="Umbraco.Cms" Version="17.*" />
+  </ItemGroup>
+
+</Project>
